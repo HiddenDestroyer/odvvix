@@ -1,0 +1,75 @@
+{
+  "name": "turbine-cli",
+  "version": "0.0.0",
+  "description": "Unofficial CLI for Turbine, the private onchain orderbook. Quote, place, ladder and watch spread orders from your terminal or your agent.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "turbine": "dist/main.mjs"
+  },
+  "files": [
+    "dist/",
+    "skills/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "npm@11.12.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mfbz/turbine-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mfbz/turbine-cli/issues"
+  },
+  "keywords": [
+    "turbine",
+    "cli",
+    "ethereum",
+    "orderbook",
+    "defi",
+    "market-making",
+    "ai-agents"
+  ],
+  "scripts": {
+    "prepare": "node -e \"try { require('node:child_process').execFileSync('git', ['config', 'core.hooksPath', '.githooks'], { stdio: 'ignore' }) } catch {}\"",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc -p tsconfig.check.json --noEmit",
+    "test": "vitest run",
+    "build": "tsdown",
+    "cli": "tsdown --log-level warn && node dist/main.mjs",
+    "prepack": "npm run build",
+    "logo:build": "node scripts/build-logo.ts",
+    "smoke:playground": "tsdown --log-level warn && node scripts/smoke-playground.ts",
+    "mock": "node scripts/mock-turbine.ts",
+    "demo:record": "bash scripts/demo/record.sh"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "@types/node": "^24.19.1",
+    "eslint": "^9.39.5",
+    "prettier": "^3.9.9",
+    "tsdown": "^0.23.0",
+    "tslib": "^2.8.1",
+    "turbine-sdk": "https://codeload.github.com/propeller-heads/turbine-sdk/tar.gz/64dc4cbff796191c86786505b5fa0dabbfbf432f",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.71.0",
+    "vitest": "^5.0.3",
+    "yaml": "^2.9.1"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.8.1",
+    "@commander-js/extra-typings": "^15.0.0",
+    "commander": "^15.0.0",
+    "viem": "^2.57.2",
+    "zod": "^4.6.5"
+  },
+  "overrides": {
+    "ws": "^8.21.0"
+  }
+}
